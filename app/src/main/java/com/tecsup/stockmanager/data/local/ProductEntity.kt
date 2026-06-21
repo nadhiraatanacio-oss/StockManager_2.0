@@ -7,10 +7,10 @@ import androidx.room.PrimaryKey
 data class ProductEntity(
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0,
-    val nombre: String,
-    val categoria: String,       // Abarrotes, Bebidas, Limpieza, Otros
-    val precio: Double,          // En soles (S/)
-    val cantidad: Int,
-    val stockMinimo: Int,
-    val usuarioId: String = "local"  // Sprint 2: reemplazar con UID de Firebase
+    val nombre: String = "",
+    val categoria: String = "",  // Abarrotes, Bebidas, Limpieza, Otros
+    val precio: Double = 0.0,    // En soles (S/)
+    val cantidad: Int = 0,
+    val stockMinimo: Int = 0,
+    val usuarioId: String = "local"  // UID del usuario autenticado en Firebase
 )

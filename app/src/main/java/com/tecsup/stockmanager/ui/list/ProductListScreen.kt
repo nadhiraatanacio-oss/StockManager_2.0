@@ -18,6 +18,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Inventory2
+import androidx.compose.material.icons.filled.Logout
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -65,11 +66,12 @@ import com.tecsup.stockmanager.viewmodel.ViewModelFactory
 fun ProductListScreen(
     onNavigateToDetail: (Int) -> Unit,
     onNavigateToForm: (Int?) -> Unit,
-    onNavigateToStats: () -> Unit
+    onNavigateToStats: () -> Unit,
+    onCerrarSesion: () -> Unit
 ) {
     val context = LocalContext.current
     val app = context.applicationContext as StockManagerApp
-    val viewModel: ProductListViewModel = viewModel(factory = ViewModelFactory(app.repository))
+    val viewModel: ProductListViewModel = viewModel(factory = ViewModelFactory(app.repository, app.authRepository))
     val uiState by viewModel.uiState.collectAsState()
 
     Scaffold(
@@ -98,6 +100,12 @@ fun ProductListScreen(
                     actions = {
                         IconButton(onClick = onNavigateToStats) {
                             Icon(Icons.Default.BarChart, contentDescription = "Estadísticas", tint = WarmWhite)
+                        }
+                        IconButton(onClick = {
+                            app.authRepository.cerrarSesion()
+                            onCerrarSesion()
+                        }) {
+                            Icon(Icons.Default.Logout, contentDescription = "Cerrar sesión", tint = WarmWhite)
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)

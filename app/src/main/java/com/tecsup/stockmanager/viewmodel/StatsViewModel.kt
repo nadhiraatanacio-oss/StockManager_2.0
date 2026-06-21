@@ -21,7 +21,8 @@ data class StatsUiState(
 )
 
 class StatsViewModel(
-    private val repository: ProductRepository
+    private val repository: ProductRepository,
+    private val usuarioId: String
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(StatsUiState())
@@ -34,8 +35,8 @@ class StatsViewModel(
     private fun cargarEstadisticas() {
         viewModelScope.launch {
             combine(
-                repository.obtenerValorTotal(),
-                repository.obtenerStockCritico()
+                repository.obtenerValorTotal(usuarioId),
+                repository.obtenerStockCritico(usuarioId)
             ) { valorTotal, stockCritico ->
                 Pair(valorTotal, stockCritico)
             }.collect { (valorTotal, stockCritico) ->

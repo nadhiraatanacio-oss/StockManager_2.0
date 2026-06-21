@@ -25,6 +25,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -35,6 +36,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.tecsup.stockmanager.StockManagerApp
+import com.tecsup.stockmanager.ui.auth.AuthScreen
 import com.tecsup.stockmanager.ui.detail.ProductDetailScreen
 import com.tecsup.stockmanager.ui.form.ProductFormScreen
 import com.tecsup.stockmanager.ui.list.ProductListScreen
@@ -46,6 +49,7 @@ import kotlinx.coroutines.delay
 
 object Routes {
     const val SPLASH = "splash"
+    const val AUTH   = "auth"
     const val LIST   = "list"
     const val DETAIL = "detail/{productoId}"
     const val FORM   = "form?productoId={productoId}"
@@ -58,22 +62,40 @@ object Routes {
 @Composable
 fun NavGraph() {
     val navController = rememberNavController()
+    val context = LocalContext.current
+    val app = context.applicationContext as StockManagerApp
 
     NavHost(navController = navController, startDestination = Routes.SPLASH) {
 
         composable(Routes.SPLASH) {
             SplashScreen(onFinished = {
-                navController.navigate(Routes.LIST) {
+                val destino = if (app.authRepository.haySesionActiva()) Routes.LIST else Routes.AUTH
+                navController.navigate(destino) {
                     popUpTo(Routes.SPLASH) { inclusive = true }
                 }
             })
+        }
+
+        composable(Routes.AUTH) {
+            AuthScreen(
+                onLoginExitoso = {
+                    navController.navigate(Routes.LIST) {
+                        popUpTo(Routes.AUTH) { inclusive = true }
+                    }
+                }
+            )
         }
 
         composable(Routes.LIST) {
             ProductListScreen(
                 onNavigateToDetail = { navController.navigate(Routes.detailRoute(it)) },
                 onNavigateToForm   = { navController.navigate(Routes.formRoute(it)) },
-                onNavigateToStats  = { navController.navigate(Routes.STATS) }
+                onNavigateToStats  = { navController.navigate(Routes.STATS) },
+                onCerrarSesion     = {
+                    navController.navigate(Routes.AUTH) {
+                        popUpTo(Routes.LIST) { inclusive = true }
+                    }
+                }
             )
         }
 

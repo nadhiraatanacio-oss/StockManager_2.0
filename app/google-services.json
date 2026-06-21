@@ -1,0 +1,30 @@
+{
+  "_comentario": "PLACEHOLDER - Reemplaza este archivo completo por el google-services.json real que descargues de tu proyecto en Firebase Console (Configuración del proyecto > Tus apps > Android, applicationId com.tecsup.stockmanager). Sin el archivo real, el proyecto NO compilará.",
+  "project_info": {
+    "project_number": "000000000000",
+    "project_id": "stockmanager-placeholder",
+    "storage_bucket": "stockmanager-placeholder.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:000000000000:android:0000000000000000000000",
+        "android_client_info": {
+          "package_name": "com.tecsup.stockmanager"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "PLACEHOLDER_API_KEY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
