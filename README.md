@@ -44,18 +44,15 @@ ninguna base de datos.
   notificaciones enviadas desde la consola de Firebase, tanto en primer
   como en segundo plano.
 
-## Configurar Firebase (obligatorio antes de compilar)
+## Configurar Firebase
 
-Este repositorio incluye un `app/google-services.json` de **relleno** que NO
-funciona. Para compilar deben:
+El proyecto ya usa el `google-services.json` real del proyecto Firebase
+`stockmanager-16851`. Antes de compilar, verifica en la consola que estén
+habilitados:
 
-1. Crear un proyecto en [Firebase Console](https://console.firebase.google.com).
-2. Agregar una app Android con `applicationId = com.tecsup.stockmanager`.
-3. Habilitar **Authentication** (proveedor correo/contraseña), **Cloud
-   Firestore** y **Cloud Messaging**.
-4. Descargar el `google-services.json` real y reemplazar el de
-   `app/google-services.json`.
-5. Sincronizar el proyecto en Android Studio.
+- **Authentication** (proveedor correo/contraseña)
+- **Cloud Firestore** (base de datos creada)
+- **Cloud Messaging** (habilitado por defecto)
 
 ## Capturas de pantalla
 
