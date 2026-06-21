@@ -16,11 +16,12 @@ data class ProductListUiState(
 )
 
 class ProductListViewModel(
-    private val repository: ProductRepository
+    private val repository: ProductRepository,
+    private val usuarioId: String
 ) : ViewModel() {
 
     val uiState: StateFlow<ProductListUiState> =
-        repository.obtenerTodos()
+        repository.obtenerTodos(usuarioId)
             .map { lista -> ProductListUiState(productos = lista, isLoading = false) }
             .stateIn(
                 scope = viewModelScope,

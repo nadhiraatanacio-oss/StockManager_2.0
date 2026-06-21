@@ -9,6 +9,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
+// Notifica a la pantalla de formulario que un producto recién guardado quedó en stock crítico,
+// para que la UI (que sí tiene Context) dispare la notificación local correspondiente.
+data class AlertaStockCritico(val nombreProducto: String, val cantidadActual: Int)
+
 data class ProductFormUiState(
     val nombre: String = "",
     val categoria: String = "Abarrotes",
@@ -20,13 +24,15 @@ data class ProductFormUiState(
     val cantidadError: String? = null,
     val stockMinimoError: String? = null,
     val isLoading: Boolean = false,
-    val guardadoExitoso: Boolean = false
+    val guardadoExitoso: Boolean = false,
+    val alertaStockCritico: AlertaStockCritico? = null
 )
 
 val CATEGORIAS = listOf("Abarrotes", "Bebidas", "Limpieza", "Otros")
 
 class ProductFormViewModel(
-    private val repository: ProductRepository
+    private val repository: ProductRepository,
+    private val usuarioId: String
 ) : ViewModel() {
 //privado solo viewmodel modifica
     private val _uiState = MutableStateFlow(ProductFormUiState())
@@ -88,18 +94,28 @@ class ProductFormViewModel(
                 precio = state.precio.toDouble(),
                 cantidad = state.cantidad.toInt(),
                 stockMinimo = state.stockMinimo.toInt(),
-                usuarioId = "local"
+                usuarioId = usuarioId
             )
             if (productoId == null) {
                 repository.insertar(producto)
             } else {
                 repository.actualizar(producto)
             }
+
+            val alerta = if (producto.cantidad < producto.stockMinimo) {
+                AlertaStockCritico(producto.nombre, producto.cantidad)
+            } else null
+
             _uiState.value = _uiState.value.copy(
                 isLoading = false,
-                guardadoExitoso = true
+                guardadoExitoso = true,
+                alertaStockCritico = alerta
             )
         }
+    }
+
+    fun alertaMostrada() {
+        _uiState.value = _uiState.value.copy(alertaStockCritico = null)
     }
 
     private fun validar(): Boolean {

@@ -64,7 +64,7 @@ import java.util.Locale
 fun StatsScreen(onNavigateBack: () -> Unit) {
     val context = LocalContext.current
     val app = context.applicationContext as StockManagerApp
-    val viewModel: StatsViewModel = viewModel(factory = ViewModelFactory(app.repository))
+    val viewModel: StatsViewModel = viewModel(factory = ViewModelFactory(app.repository, app.authRepository))
     val uiState by viewModel.uiState.collectAsState()
 
     Scaffold(

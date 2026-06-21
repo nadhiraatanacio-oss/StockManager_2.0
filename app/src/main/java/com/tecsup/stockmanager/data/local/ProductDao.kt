@@ -11,9 +11,9 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface ProductDao {
 
-    // Insertar producto nuevo
+    // Insertar producto nuevo — retorna el ID autogenerado para sincronizarlo con Firestore
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertar(producto: ProductEntity)
+    suspend fun insertar(producto: ProductEntity): Long
 
     // Obtener todos los productos del usuario — retorna Flow para reactividad
     @Query("SELECT * FROM productos WHERE usuarioId = :usuarioId ORDER BY nombre ASC")
