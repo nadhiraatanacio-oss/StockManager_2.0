@@ -41,6 +41,7 @@ import com.tecsup.stockmanager.ui.auth.AuthScreen
 import com.tecsup.stockmanager.ui.detail.ProductDetailScreen
 import com.tecsup.stockmanager.ui.form.ProductFormScreen
 import com.tecsup.stockmanager.ui.list.ProductListScreen
+import com.tecsup.stockmanager.ui.salida.SalidaRapidaScreen
 import com.tecsup.stockmanager.ui.stats.StatsScreen
 import com.tecsup.stockmanager.ui.theme.CoralLight
 import com.tecsup.stockmanager.ui.theme.CoralPrimary
@@ -54,6 +55,7 @@ object Routes {
     const val DETAIL = "detail/{productoId}"
     const val FORM   = "form?productoId={productoId}"
     const val STATS  = "stats"
+    const val SALIDA_RAPIDA = "salida_rapida"
 
     fun detailRoute(id: Int) = "detail/$id"
     fun formRoute(id: Int? = null) = if (id != null) "form?productoId=$id" else "form"
@@ -91,6 +93,7 @@ fun NavGraph() {
                 onNavigateToDetail = { navController.navigate(Routes.detailRoute(it)) },
                 onNavigateToForm   = { navController.navigate(Routes.formRoute(it)) },
                 onNavigateToStats  = { navController.navigate(Routes.STATS) },
+                onNavigateToSalidaRapida = { navController.navigate(Routes.SALIDA_RAPIDA) },
                 onCerrarSesion     = {
                     navController.navigate(Routes.AUTH) {
                         popUpTo(Routes.LIST) { inclusive = true }
@@ -121,6 +124,10 @@ fun NavGraph() {
 
         composable(Routes.STATS) {
             StatsScreen(onNavigateBack = { navController.popBackStack() })
+        }
+
+        composable(Routes.SALIDA_RAPIDA) {
+            SalidaRapidaScreen(onNavigateBack = { navController.popBackStack() })
         }
     }
 }

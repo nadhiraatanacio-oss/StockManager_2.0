@@ -49,7 +49,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.tecsup.stockmanager.StockManagerApp
-import com.tecsup.stockmanager.notification.NotificationHelper
 import com.tecsup.stockmanager.ui.theme.CoralLight
 import com.tecsup.stockmanager.ui.theme.CoralPrimary
 import com.tecsup.stockmanager.ui.theme.StockCritico
@@ -89,12 +88,6 @@ fun ProductFormScreen(
     val esEdicion = productoId != null
 
     LaunchedEffect(productoId) { if (productoId != null) viewModel.cargarProducto(productoId) }
-    LaunchedEffect(uiState.alertaStockCritico) {
-        uiState.alertaStockCritico?.let { alerta ->
-            NotificationHelper.notificarStockCritico(context, alerta.nombreProducto, alerta.cantidadActual)
-            viewModel.alertaMostrada()
-        }
-    }
     LaunchedEffect(uiState.guardadoExitoso) { if (uiState.guardadoExitoso) onNavigateBack() }
 
     var expandedCategoria by remember { mutableStateOf(false) }

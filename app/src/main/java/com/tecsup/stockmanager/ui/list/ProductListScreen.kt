@@ -19,6 +19,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Inventory2
 import androidx.compose.material.icons.filled.Logout
+import androidx.compose.material.icons.filled.RemoveShoppingCart
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -67,6 +68,7 @@ fun ProductListScreen(
     onNavigateToDetail: (Int) -> Unit,
     onNavigateToForm: (Int?) -> Unit,
     onNavigateToStats: () -> Unit,
+    onNavigateToSalidaRapida: () -> Unit,
     onCerrarSesion: () -> Unit
 ) {
     val context = LocalContext.current
@@ -98,6 +100,9 @@ fun ProductListScreen(
                         }
                     },
                     actions = {
+                        IconButton(onClick = onNavigateToSalidaRapida) {
+                            Icon(Icons.Default.RemoveShoppingCart, contentDescription = "Salida rápida", tint = WarmWhite)
+                        }
                         IconButton(onClick = onNavigateToStats) {
                             Icon(Icons.Default.BarChart, contentDescription = "Estadísticas", tint = WarmWhite)
                         }

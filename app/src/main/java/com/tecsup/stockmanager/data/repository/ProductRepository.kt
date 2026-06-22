@@ -69,6 +69,17 @@ class ProductRepository(
         }
     }
 
+    // Aplica varias salidas de stock en una sola operación (Salida rápida).
+    // Devuelve los productos que quedaron en stock crítico tras la salida,
+    // para que la pantalla dispare la notificación correspondiente.
+    suspend fun registrarSalida(productosActualizados: List<ProductEntity>): List<ProductEntity> {
+        productosActualizados.forEach { producto ->
+            dao.actualizar(producto)
+            intentarSubirAFirestore(producto)
+        }
+        return productosActualizados.filter { it.cantidad < it.stockMinimo }
+    }
+
     // ─── ESTADÍSTICAS ────────────────────────────────────────────────
 
     fun obtenerStockCritico(usuarioId: String = "local"): Flow<List<ProductEntity>> =
