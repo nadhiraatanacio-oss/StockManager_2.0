@@ -29,6 +29,9 @@ class ViewModelFactory(
             modelClass.isAssignableFrom(StatsViewModel::class.java) ->
                 StatsViewModel(repository, usuarioId) as T
 
+            modelClass.isAssignableFrom(SalidaRapidaViewModel::class.java) ->
+                SalidaRapidaViewModel(repository, usuarioId) as T
+
             else -> throw IllegalArgumentException("ViewModel desconocido: ${modelClass.name}")
         }
     }
